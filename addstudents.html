@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Students</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="box">
+    <h3>Add Student</h3>
+
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Branch:</label><br>
+    <input type="text" id="branch"><br><br>
+
+    <label>Roll No:</label><br>
+    <input type="text" id="rollno"><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" id="email"><br><br>
+
+    <label>CGPA:</label><br>
+    <input type="number" id="cgpa" step="0.01"><br><br>
+
+    <button onclick="addStudent()">Add Student</button>
+</div>
+
+<script>
+function addStudent() {
+
+    let student = {
+        name: document.getElementById("name").value,
+        branch: document.getElementById("branch").value,
+        rollno: document.getElementById("rollno").value,
+        email: document.getElementById("email").value,
+        cgpa: document.getElementById("cgpa").value
+    };
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    students.push(student);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    alert("Student Added Successfully");
+
+    document.getElementById("name").value = "";
+    document.getElementById("branch").value = "";
+    document.getElementById("rollno").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("cgpa").value = "";
+}
+</script>
+
+</body>
+</html>

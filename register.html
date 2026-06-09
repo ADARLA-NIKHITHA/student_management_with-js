@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="login.html">LOGIN</a>
+        <a href="register.html">REGISTER</a>
+    </nav>
+
+    <h1>Registration Page</h1>
+
+    <div class="box">
+        <form id="registerForm">
+
+            <label>Username:</label>
+            <br>
+            <input type="text" id="username" required>
+            <br><br>
+
+            <label>Password:</label>
+            <br>
+            <input type="password" id="password" required>
+            <br><br>
+
+            <label>Confirm Password:</label>
+            <br>
+            <input type="password" id="confirmPassword" required>
+            <br><br>
+
+            <button type="submit">Register</button>
+
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+
+            if(password !== confirmPassword) {
+                alert("Passwords do not match");
+                return;
+            }
+
+            localStorage.setItem("username", username);
+            localStorage.setItem("password", password);
+
+            alert("Registration Successful");
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+</html>

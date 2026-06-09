@@ -1,0 +1,112 @@
+
+        nav{
+            background-color:black;
+            text-align: center;
+            padding:10px;
+        }
+       a{
+            color: aliceblue;
+        }
+    h1,h3{
+        text-align: center;
+        }
+        button{
+            background-color: black;
+            color:white;
+            align-content: center;
+        } 
+        div{
+            align-items:center;
+            background-color: whitesmoke;
+            padding: 5px;
+            width: fit-content;
+            text-align: center;
+
+        }
+        body{
+            align-content: center;
+        }
+        .box {
+            margin: auto;
+            text-align: center;
+            border: 1px solid #ccc; 
+            padding: 30px;
+            border-radius: 8px;
+             
+        }
+        p{
+            text-align: center;
+        }
+        
+            body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+nav{
+    background-color: #333;
+    padding: 15px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-size: 18px;
+}
+
+nav a:hover{
+    color: yellow;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.box{
+    width: 350px;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+input{
+    width: 90%;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+button{
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover{
+    background-color: #0056b3;
+}
+
+.dashboard-buttons{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+.dashboard-buttons button{
+    margin: 10px;
+    width: 180px;
+}

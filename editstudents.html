@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+
+    <h2>Edit Student</h2>
+
+    <label>Name</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Branch</label><br>
+    <input type="text" id="branch"><br><br>
+
+    <label>Roll No</label><br>
+    <input type="text" id="rollno"><br><br>
+
+    <label>Email</label><br>
+    <input type="email" id="email"><br><br>
+
+    <label>CGPA</label><br>
+    <input type="number" id="cgpa"><br><br>
+
+    <button onclick="updateStudent()">Update Student</button>
+
+</div>
+
+<script>
+
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+let index = localStorage.getItem("editIndex");
+
+let student = students[index];
+
+document.getElementById("name").value = student.name;
+document.getElementById("branch").value = student.branch;
+document.getElementById("rollno").value = student.rollno;
+document.getElementById("email").value = student.email;
+document.getElementById("cgpa").value = student.cgpa;
+
+function updateStudent(){
+
+    students[index] = {
+        name: document.getElementById("name").value,
+        branch: document.getElementById("branch").value,
+        rollno: document.getElementById("rollno").value,
+        email: document.getElementById("email").value,
+        cgpa: document.getElementById("cgpa").value
+    };
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    alert("Student Updated Successfully");
+
+    window.location.href = "viewstudents.html";
+}
+
+</script>
+
+</body>
+</html>
